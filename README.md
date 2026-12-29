@@ -102,7 +102,7 @@ group, e.g. `/vrising` and `/factorio`.
 
 If `.env` is missing a required value, has a non-numeric value where a number is expected,
 or Discord rejects the token, the bot logs the error once and halts instead of crash-looping.
-The container stays up but shows as **unhealthy** in `docker ps` / Container Manager.
+The container stays running (so `docker ps` looks normal) but the bot won't respond.
 Check `docker compose logs bot`, fix `.env`, then `docker compose up -d` (a plain
 `restart` won't pick up `.env` changes).
 

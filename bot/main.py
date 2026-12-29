@@ -2,7 +2,6 @@ import asyncio
 import logging
 import signal
 import sys
-from pathlib import Path
 
 import aiohttp
 import discord
@@ -15,9 +14,6 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-# Checked by the compose healthcheck so a halted bot shows as "unhealthy".
-CONFIG_ERROR_MARKER = Path("/tmp/config-error")
-
 
 def halt_on_config_error(reason: str) -> None:
     """Log a configuration error once, then idle until the container is stopped.
@@ -27,7 +23,6 @@ def halt_on_config_error(reason: str) -> None:
     """
     log.error("%s", reason)
     log.error("Bot halted. Fix .env, then recreate the container: docker compose up -d")
-    CONFIG_ERROR_MARKER.write_text(reason)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     while True:
         signal.pause()
